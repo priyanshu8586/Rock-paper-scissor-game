@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RPS Arena - a neon sci-fi Rock Paper Scissors game. Beat the AI core, build streaks and chase your best score.">
+  <meta name="theme-color" content="#070b1f">
+  <title>RPS Arena | Rock Paper Scissors</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="logo" href="./" aria-label="RPS Arena home">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/>
+            <stop offset="1" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" fill="none" stroke="url(#logoGradient)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M17 29V19l7-4 7 4v10l-7 4Z" fill="url(#logoGradient)" opacity=".9"/>
+      </svg>
+      <span class="logo__text">RPS<b>Arena</b></span>
+    </a>
+
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Sound effects">
+      <span class="sound-toggle__icon" aria-hidden="true">🔊</span>
+      <span class="sound-toggle__text">Sound on</span>
+    </button>
+  </header>
+
+  <!-- ===== Game ===== -->
+  <main class="arena" id="game">
+    <h1 class="visually-hidden">Rock Paper Scissors game</h1>
+
+    <!-- Recent rounds + streak -->
+    <section class="history glass" aria-label="Recent rounds">
+      <div class="history__meta">
+        <span class="eyebrow">Recent rounds</span>
+        <span class="streak" id="streak">Streak <strong id="streak-value">0</strong></span>
+      </div>
+      <ol class="history__list" id="history-list">
+        <li class="history__empty">No rounds yet</li>
+      </ol>
+    </section>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <article class="score-card score-card--player glass">
+        <span class="eyebrow">You</span>
+        <strong class="score-card__value" id="player-score">0</strong>
+      </article>
+      <article class="score-card score-card--computer glass">
+        <span class="eyebrow">Core AI</span>
+        <strong class="score-card__value" id="computer-score">0</strong>
+      </article>
+      <article class="score-card score-card--best glass">
+        <span class="eyebrow">Best score</span>
+        <strong class="score-card__value" id="best-score">0</strong>
+      </article>
+    </section>
+
+    <!-- Battle stage -->
+    <section class="stage glass" id="stage" aria-label="Battle stage">
+      <figure class="hand-card hand-card--player" id="player-card">
+        <figcaption class="hand-card__tag">You</figcaption>
+        <div class="hand" id="player-hand" aria-hidden="true">✊</div>
+        <p class="hand-card__name" id="player-choice-label">Waiting</p>
+      </figure>
+
+      <div class="versus">
+        <span class="versus__badge" id="countdown">VS</span>
+      </div>
+
+      <figure class="hand-card hand-card--computer" id="computer-card">
+        <figcaption class="hand-card__tag">Core AI</figcaption>
+        <div class="hand hand--robot" id="computer-hand" aria-hidden="true">✊</div>
+        <p class="hand-card__name" id="computer-choice-label">Waiting</p>
+      </figure>
+
+      <p class="result" id="result-message" role="status" aria-live="polite">Choose your move</p>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls glass" aria-label="Choose your move">
+      <div class="choices" id="choices">
+        <button class="choice" type="button" data-choice="rock" aria-label="Rock, shortcut R">
+          <span class="choice__icon" aria-hidden="true">✊</span>
+          <span class="choice__label">Rock</span>
+          <kbd class="choice__key" aria-hidden="true">R</kbd>
+        </button>
+        <button class="choice" type="button" data-choice="paper" aria-label="Paper, shortcut P">
+          <span class="choice__icon" aria-hidden="true">✋</span>
+          <span class="choice__label">Paper</span>
+          <kbd class="choice__key" aria-hidden="true">P</kbd>
+        </button>
+        <button class="choice" type="button" data-choice="scissors" aria-label="Scissors, shortcut S">
+          <span class="choice__icon" aria-hidden="true">✌️</span>
+          <span class="choice__label">Scissors</span>
+          <kbd class="choice__key" aria-hidden="true">S</kbd>
+        </button>
+      </div>
+
+      <button class="reset-btn" id="reset-btn" type="button">
+        <span aria-hidden="true">↺</span> Reset game
+      </button>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p>Rock beats Scissors · Scissors beats Paper · Paper beats Rock</p>
+    <p class="site-footer__small">Keyboard: <kbd>R</kbd> <kbd>P</kbd> <kbd>S</kbd> · Built with HTML, CSS &amp; vanilla JavaScript</p>
+  </footer>
+
+  <script src="Script.js"></script>
+</body>
+</html>
